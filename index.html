@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ностальгия в поп-культуре — Винтажный архив</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="film-grain"></div>
+
+  <header class="archive-header">
+    <div class="container">
+      <p class="archive-stamp">ЧАСТНЫЙ ЦИФРОВОЙ АРХИВ • ЭСТЕТИКА DARK ACADEMIA</p>
+      <h1>Ностальгия в поп-культуре</h1>
+      <nav class="archive-nav">
+        <a href="#player-section">I. Патефон и винил</a>
+        <a href="#gallery-section">II. Старый фотоальбом</a>
+        <a href="#quiz-section">III. Карточки памяти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- I. ДЕРЕВЯННО-ЛАТУННЫЙ ПРОИГРЫВАТЕЛЬ С ЛАМПОВЫМ СВЕЧЕНИЕМ -->
+    <section id="player-section" class="album-page">
+      <h2>I. Аналоговый звук: Винтажный проигрыватель</h2>
+      <p class="page-note">Поставьте иглу на пластинку, чтобы услышать тёплое звучание ушедших десятилетий.</p>
+
+      <div class="wooden-turntable">
+        <div class="lamp-glow" id="lampGlow"></div>
+        <div class="vinyl-disc" id="vinylDisc">
+          <div class="vinyl-label">
+            <span id="trackYear">1985</span>
+            <small>LP 33⅓</small>
+          </div>
+        </div>
+        <div class="brass-tonearm" id="tonearm"></div>
+      </div>
+
+      <div class="player-panel">
+        <div class="track-readout">
+          <span class="handwritten-label">Пластинка:</span>
+          <strong id="trackTitle">Полночный Синтвейв (1985)</strong>
+        </div>
+        <div class="brass-controls">
+          <button id="prevBtn" class="brass-btn">⏮ Пред.</button>
+          <button id="playBtn" class="brass-btn main-play">▶ Опустить иглу</button>
+          <button id="nextBtn" class="brass-btn">След. ⏭</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- II. ФОТОАЛЬБОМ (РАСПЕЧАТАННЫЕ ПЛЁНОЧНЫЕ СНИМКИ) -->
+    <section id="gallery-section" class="album-page">
+      <h2>II. Страницы старого фотоальбома</h2>
+      <p class="page-note">Нажмите на любой снимок, чтобы открыть его крупно и прочитать архивную справку.</p>
+
+      <div class="era-tabs">
+        <button class="era-tab active" data-era="all">Весь архив</button>
+        <button class="era-tab" data-era="80s">1980-е</button>
+        <button class="era-tab" data-era="90s">1990-е</button>
+        <button class="era-tab" data-era="00s">2000-е</button>
+      </div>
+
+      <div class="masonry-album" id="galleryGrid"></div>
+    </section>
+
+    <!-- III. ВИКТОРИНА В ВИДЕ КАРТОЧЕК ФОТОАЛЬБОМА -->
+    <section id="quiz-section" class="album-page">
+      <h2>III. Карточки памяти: Ретро-викторина</h2>
+      <p class="page-note">Проверьте свои знания о культовых символах кино, музыки и техники прошлого. <strong id="bestRecord"></strong></p>
+
+      <div class="photo-quiz-card" id="quizBox">
+        <div class="quiz-meta">
+          <span id="questionCounter">Карточка 1 из 5</span>
+          <span id="scoreDisplay">Счёт: 0</span>
+        </div>
+        <h3 id="questionText">Загрузка...</h3>
+        <div class="quiz-options" id="optionsList"></div>
+        <button id="nextQuestionBtn" class="brass-btn main-play hidden">Следующая карточка →</button>
+      </div>
+
+      <div id="quizResult" class="photo-quiz-card hidden result-box">
+        <h3>Итог проверки памяти</h3>
+        <p class="final-score" id="finalScoreText"></p>
+        <p class="handwritten-rank" id="finalRankText"></p>
+        <button id="restartQuizBtn" class="brass-btn main-play">Открыть альбом заново</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ВСПЛЫВАЮЩЕЕ ОКНО (LIGHTBOX) ДЛЯ ПРОСМОТРА ФОТО -->
+  <div id="photoModal" class="modal-backdrop hidden">
+    <div class="modal-paper">
+      <button id="closeModalBtn" class="close-modal">✕</button>
+      <img id="modalImg" src="" alt="">
+      <span id="modalEra" class="snapshot-year"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalFullText"></p>
+    </div>
+  </div>
+
+  <footer class="archive-footer">
+    <p>Курсовая работа • КНУ им. Ж. Баласагына • Дисциплина «Разработка веб-приложений» • Бишкек, 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
